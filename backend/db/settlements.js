@@ -32,6 +32,9 @@ export function settlementSummary({ roommates, deductions, payments }) {
       byId.get(deduction.roommateId).deductedCents += deduction.amountCents;
       continue;
     }
+    // Chunzhang Liu: Nice handling of the leftover cents. Splitting a $10
+    // charge three ways gives $3.34, $3.33 and $3.33, so the roommates'
+    // deductions still add up to the full charge.
     const quotient = Math.floor(deduction.amountCents / roommates.length);
     const remainder = deduction.amountCents % roommates.length;
     roommates.forEach((roommate, index) => {

@@ -8,6 +8,9 @@ export default function ComparisonTable({ first, second }) {
   const secondRooms = new Map(
     second.rooms.map((room) => [room.name.toLowerCase(), room]),
   );
+  // Chunzhang Liu: I saw why combining both sets of room names matters in
+  // the Beacon Street demo. The hallway still showed up with its original
+  // scratch and a clear "Missing observation" for move-out.
   const names = new Set([...firstRooms.keys(), ...secondRooms.keys()]);
 
   return (
@@ -50,6 +53,10 @@ export default function ComparisonTable({ first, second }) {
                       <>
                         <strong>{room.condition}</strong>
                         {room.notes && <p>{room.notes}</p>}
+                        {/* Chunzhang Liu: Both living room links read "Photo 1".
+                            Could the accessible name include the room and phase,
+                            e.g. "Photo 1, Living room, move-in"? That would help
+                            someone browsing a screen reader's list of links. */}
                         {room.links.map((link, photo) => (
                           <a
                             key={link + photo}

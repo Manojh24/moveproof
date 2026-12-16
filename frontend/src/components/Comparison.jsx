@@ -79,6 +79,9 @@ export default function Comparison() {
   }
 
   const records = loaded?.apartment === apartment ? loaded.records : null;
+  // Chunzhang Liu: Beacon Street had just one move-in and one move-out in
+  // the demo. Could you preselect both when there's only one possible pair?
+  // Renters could check the dates and go straight to Compare rooms.
   const moveIns = records?.filter((record) => record.phase === "move-in");
   const moveOuts = records?.filter((record) => record.phase === "move-out");
   const showingPair =
