@@ -90,6 +90,9 @@ router.put("/:id", async (req, res) => {
       .status(400)
       .json({ error: "Reload the settlement before editing it." });
   }
+  // Chunzhang Liu: I like that this one update checks and increments the
+  // revision. If I record a refund in one tab and save an older copy in
+  // another, I get a chance to reload before I overwrite that payment.
   const record = await req.settlements.findOneAndUpdate(
     { ...req.settlementKey, revision: req.body.revision },
     { $set: { ...value, updatedAt: new Date() }, $inc: { revision: 1 } },

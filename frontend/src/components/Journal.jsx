@@ -12,6 +12,9 @@ export default function Journal({ user }) {
   const phase = params.get("phase") || "";
   const date = params.get("date") || "";
   const sort = params.get("sort") === "oldest" ? "oldest" : "";
+  // Chunzhang Liu: I like keeping the draft separate from the URL. While I
+  // type a new apartment name, the "Showing" line still describes the records
+  // on screen until I apply the new filters.
   const [draft, setDraft] = useState({ apartment, phase, date, sort });
   const [response, setResponse] = useState(null);
   const apartmentInput = useRef(null);
